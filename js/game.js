@@ -1,11 +1,12 @@
 // initialize
 let attempts = 0;
 let matches = 0;
+let currentLevel = 1;
 let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
 
-let baseCards = [
+let level1Cards = [
     {
         id: 1,
         name: "gift",
@@ -73,6 +74,75 @@ let baseCards = [
     }
 ];
 
+
+let level2Cards = [
+    {
+        id: 1,
+        name: "pair1",
+        content: '<img src="images/pair1.png" alt="Pair 1">'
+    },
+    {
+        id: 2,
+        name: "pair1",
+        content: '<img src="images/pair1.png" alt="Pair 1">'
+    },
+
+    {
+        id: 3,
+        name: "pair2",
+        content: '<img src="images/pair2.png" alt="Pair 2">'
+    },
+    {
+        id: 4,
+        name: "pair2",
+        content: '<img src="images/pair2.png" alt="Pair 2">'
+    },
+
+    {
+        id: 5,
+        name: "pair3",
+        content: '<img src="images/pair3.png" alt="Pair 3">'
+    },
+    {
+        id: 6,
+        name: "pair3",
+        content: '<img src="images/pair3.png" alt="Pair 3">'
+    },
+
+    {
+        id: 7,
+        name: "pair4",
+        content: '<img src="images/pair4.png" alt="Pair 4">'
+    },
+    {
+        id: 8,
+        name: "pair4",
+        content: '<img src="images/pair4.png" alt="Pair 4">'
+    },
+
+    {
+        id: 9,
+        name: "pair5",
+        content: '<img src="images/pair5.png" alt="Pair 5">'
+    },
+    {
+        id: 10,
+        name: "pair5",
+        content: '<img src="images/pair5.png" alt="Pair 5">'
+    },
+
+    {
+        id: 11,
+        name: "pair6",
+        content: '<img src="images/pair6.png" alt="Pair 6">'
+    },
+    {
+        id: 12,
+        name: "pair6",
+        content: '<img src="images/pair6.png" alt="Pair 6">'
+    }
+];
+
 // shuffle yung cards
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
@@ -82,7 +152,7 @@ function shuffle(array) {
     return array;
 }
 
-let shuffledCards = shuffle([...baseCards]);
+let shuffledCards = shuffle([...level1Cards]);
 
 function renderBoard() {
     let board = $('#game-board');
@@ -169,10 +239,31 @@ function checkWin() {
 
     if (matches === 6) {
 
+        if (currentLevel === 1) {
+
+            alert("🎉 Level 1 Complete!");
+
+            currentLevel = 2;
+
+            matches = 0;
+            attempts = 0;
+
+            $('#matches').text('0 / 6');
+            $('#attempts').text('0');
+            $('#level-display').text('Level 2');
+
+            shuffledCards = shuffle([...level2Cards]);
+
+            renderBoard();
+            resetBoardState();
+
+            return;
+        }
+
         $('#snowflakes').removeClass('hidden');
 
         $('#final-attempts').text(
-            "You won in " + attempts + " attempts!"
+            "You completed both levels!"
         );
 
         $('#victory-screen').removeClass('hidden');
@@ -218,8 +309,11 @@ $('#restart-btn').click(function () {
     $('#attempts').text('0');
     $('#matches').text('0 / 6');
     
+    currentLevel = 1;
 
-    shuffledCards = shuffle([...baseCards]);
+    $('#level-display').text('Level 1');
+
+   shuffledCards = shuffle([...level1Cards]);
 
     renderBoard();
 });
