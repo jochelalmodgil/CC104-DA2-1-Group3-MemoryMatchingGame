@@ -31,12 +31,27 @@
 
         <!-- Game Header -->
         <header class="game-header">
-            <h1>🎄 Christmas Memory Match 🎄</h1>
-            <p>Find all the matching Christmas pairs!</p>
-            <h3 id="level-display">Level 1</h3>
-        </header>
+    <h1>🎄 Christmas Memory Match 🎄</h1>
+    <p>Find all the matching Christmas pairs!</p>
+    <div id="current-mode" class="current-mode hidden">
+</div>
+</header>
+
+<section id="mode-selection" class="mode-selection">
+
+    <div id="easy-box" class="mode-box">
+        EASY
+    </div>
+
+    <div id="hard-box" class="mode-box">
+        HARD
+    </div>
+
+</section>
 
         <!-- Game Information -->
+        <div id="game-area" class="hidden">
+
         <section class="game-info">
 
             <div class="info-box">
@@ -63,10 +78,6 @@
             <button id="restart-btn" class="btn btn-danger">
                 🔄 Restart Game
             </button>
-        </div>
-
-    </main>
-
     <!-- Victory Screen -->
 <div id="victory-screen" class="victory-screen hidden">
 

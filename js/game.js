@@ -1,10 +1,44 @@
 // initialize
 let attempts = 0;
 let matches = 0;
-let currentLevel = 1;
+let currentMode = "";
 let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
+
+$('#easy-box').click(function(){
+
+    currentMode = "easy";
+    $('#current-mode')
+    .text('🎄 EASY MODE')
+    .removeClass('hidden');
+
+    $('#level-display').text('Selected: Easy Mode');
+
+    shuffledCards = shuffle([...level1Cards]);
+
+    $('#mode-selection').hide();
+    $('#game-area').removeClass('hidden');
+
+    renderBoard();
+});
+
+$('#hard-box').click(function(){
+
+    currentMode = "hard";
+    $('#current-mode')
+    .text('🔥 HARD MODE')
+    .removeClass('hidden');
+
+    $('#level-display').text('Selected: Hard Mode');
+
+    shuffledCards = shuffle([...level2Cards]);
+
+    $('#mode-selection').hide();
+    $('#game-area').removeClass('hidden');
+
+    renderBoard();
+});
 
 let level1Cards = [
     {
@@ -152,7 +186,7 @@ function shuffle(array) {
     return array;
 }
 
-let shuffledCards = shuffle([...level1Cards]);
+let shuffledCards = [];
 
 function renderBoard() {
     let board = $('#game-board');
@@ -168,8 +202,6 @@ function renderBoard() {
         board.append(cardElement);
     });
 }
-
-renderBoard();
 
 // click cards event jQuery
 
@@ -239,31 +271,10 @@ function checkWin() {
 
     if (matches === 6) {
 
-        if (currentLevel === 1) {
-
-            alert("🎉 Level 1 Complete!");
-
-            currentLevel = 2;
-
-            matches = 0;
-            attempts = 0;
-
-            $('#matches').text('0 / 6');
-            $('#attempts').text('0');
-            $('#level-display').text('Level 2');
-
-            shuffledCards = shuffle([...level2Cards]);
-
-            renderBoard();
-            resetBoardState();
-
-            return;
-        }
-
         $('#snowflakes').removeClass('hidden');
 
         $('#final-attempts').text(
-            "You completed both levels!"
+    `You completed ${currentMode.toUpperCase()} Mode!`
         );
 
         $('#victory-screen').removeClass('hidden');
@@ -309,13 +320,19 @@ $('#restart-btn').click(function () {
     $('#attempts').text('0');
     $('#matches').text('0 / 6');
     
-    currentLevel = 1;
+    currentMode = "";
 
-    $('#level-display').text('Level 1');
+    shuffledCards = [];
 
-   shuffledCards = shuffle([...level1Cards]);
+    $('#current-mode').addClass('hidden');
 
-    renderBoard();
+    $('#level-display').text('Choose a Mode');
+
+    $('#mode-selection').show();
+
+    $('#game-area').addClass('hidden');
+
+renderBoard();
 });
 
 // Play Again Button
