@@ -286,6 +286,8 @@ function unflipCards() {
 
     lockBoard = true;
 
+    let flipBackDelay = currentMode === "hard" ? 2000: 1000;
+
     setTimeout(() => {
 
        firstCard.element
@@ -297,7 +299,7 @@ function unflipCards() {
             .removeClass('flipped');
         resetBoardState();
 
-    }, 1000);
+    }, flipBackDelay);
 }
 
 function resetBoardState() {
