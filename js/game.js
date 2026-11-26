@@ -199,6 +199,7 @@ function renderBoard() {
             .attr('data-name', card.name)
             .text('?');
 
+
         board.append(cardElement);
     });
 }
