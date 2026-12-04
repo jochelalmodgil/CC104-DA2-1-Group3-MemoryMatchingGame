@@ -6,6 +6,9 @@ let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
 
+let cardClickSound;
+let playWrongAfterClick = false;
+
 $('#easy-box').click(function(){
 
     currentMode = "easy";
@@ -219,6 +222,8 @@ $('#game-board').on('click', '.memory-card', function() {
 
     clickedCard.html(cardData.content).addClass('flipped');
 
+    playCardClickSound();
+
     if (!firstCard) {
         firstCard = {
             element: clickedCard,
@@ -245,8 +250,9 @@ function checkForMatch() {
     if (isMatch) {
         disableCards();
     } else {
-        unflipCards();
-    }
+    playWrongAfterClick = true;
+    unflipCards();
+}
 }
 
 function disableCards() {
@@ -259,18 +265,82 @@ function disableCards() {
         .removeClass('flipped')
         .addClass('matched');
 
+        playCorrectMatchSound();
+
+
+
     matches++;
     $('#matches').text(`${matches} / 6`);
 
     checkWin();
 
-
     resetBoardState();
 }
+
+let victoryJingle;
+let snowflakeSparkle;
+
+// Victory Sound Effects
+function playVictorySound() {
+    victoryJingle = new Audio('sounds/victory-jingle.mp3');
+    snowflakeSparkle = new Audio('sounds/snowflake-sparkle.mp3');
+
+    victoryJingle.play();
+
+    setTimeout(function() {
+        if (victoryJingle && !victoryJingle.paused) {
+            snowflakeSparkle.play();
+        }
+    }, 500);
+}
+
+// Wrong Match Sound Effect
+function playWrongMatchSound() {
+    let wrongMatchSound = new Audio('sounds/wrong-match.mp3');
+    wrongMatchSound.play();
+}
+
+// Correct Match Sound Effect
+function playCorrectMatchSound() {
+    let correctMatchSound = new Audio('sounds/correct-match.mp3');
+    correctMatchSound.play();
+}
+
+// Card Click Sound Effect
+
+function playCardClickSound() {
+    cardClickSound = new Audio('sounds/card-click.mp3');
+
+    cardClickSound.onended = function() {
+        if (playWrongAfterClick) {
+            playWrongAfterClick = false;
+            playWrongMatchSound();
+        }
+    };
+
+    cardClickSound.play();
+}
+
+
+// Stop Victory Sound Effects
+function stopVictorySound() {
+    if (victoryJingle) {
+        victoryJingle.pause();
+        victoryJingle.currentTime = 0;
+    }
+
+    if (snowflakeSparkle) {
+        snowflakeSparkle.pause();
+        snowflakeSparkle.currentTime = 0;
+    }
+}
+
 
 function checkWin() {
 
     if (matches === 6) {
+
+        playVictorySound();
 
         $('#snowflakes').removeClass('hidden');
 
@@ -339,8 +409,8 @@ renderBoard();
 });
 
 // Play Again Button
-
 $('#play-again-btn').click(function () {
+    stopVictorySound();
     $('#restart-btn').click();
 });
 
