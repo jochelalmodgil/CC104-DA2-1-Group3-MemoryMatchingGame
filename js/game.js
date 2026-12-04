@@ -343,3 +343,28 @@ renderBoard();
 $('#play-again-btn').click(function () {
     $('#restart-btn').click();
 });
+
+// Background Music Toggle
+const bgMusic = document.getElementById("bg-music");
+const musicToggleBtn = document.getElementById("music-toggle-btn");
+
+musicToggleBtn.addEventListener("click", async function () {
+    if (bgMusic.paused) {
+        try {
+            await bgMusic.play();
+
+            musicToggleBtn.classList.add("is-on");
+            musicToggleBtn.setAttribute("aria-pressed", "true");
+            musicToggleBtn.setAttribute("aria-label", "Turn music off");
+
+        } catch (error) {
+            console.log("Music could not play:", error);
+        }
+    } else {
+        bgMusic.pause();
+
+        musicToggleBtn.classList.remove("is-on");
+        musicToggleBtn.setAttribute("aria-pressed", "false");
+        musicToggleBtn.setAttribute("aria-label", "Turn music on");
+    }
+});

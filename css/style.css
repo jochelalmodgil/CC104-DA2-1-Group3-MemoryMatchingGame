@@ -385,3 +385,72 @@ body {
 
     text-align: center;
 }
+
+/* MUSIC TOGGLE */
+.music-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.music-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.speaker-icon {
+    color: #FFF5E1;
+}
+
+/* SPEAKER OFF */
+.music-toggle:not(.is-on) .speaker-icon {
+    opacity: 0.5;
+}
+
+.music-toggle:not(.is-on) .speaker-icon path:nth-child(2) {
+    display: none;
+}
+
+/* SPEAKER ON */
+.music-toggle.is-on .speaker-icon {
+    opacity: 1;
+}
+
+.toggle-track {
+    width: 46px;
+    height: 24px;
+    background: #a52a2a;
+    border-radius: 20px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+.toggle-knob {
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+/* MUSIC ON */
+.music-toggle.is-on .toggle-track {
+    background: #2e8b57;
+}
+
+.music-toggle.is-on .toggle-knob {
+    transform: translateX(22px);
+}
+
+.music-toggle:hover {
+    transform: translateY(-2px);
+}
