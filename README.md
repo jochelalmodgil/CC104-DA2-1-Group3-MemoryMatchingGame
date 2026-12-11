@@ -261,43 +261,43 @@ and Hard Modes.
 
 <img width="800" alt="Figure 1" src="https://github.com/user-attachments/assets/e0c1bab4-6017-4463-a39f-da451a33659d" />
 
-<br>
+---
 
 *Figure 2. Easy Mode Game Screen*
 
 <img width="800"  alt="Figure 2" src="https://github.com/user-attachments/assets/e0084c83-51c7-4a22-ba90-d77b2d3c7c80" />
 
-<br>
+---
 
 *Figure 3. Hard Mode Game Screen*
 
 <img width="800" alt="Figure 3" src="https://github.com/user-attachments/assets/652e0e6d-d29f-4f0a-b434-160946bd805a" />
 
-<br>
+---
 
 *Figure 4. Easy Mode – Matching Pair*
 
 <img width="800" alt="Figure 4" src="https://github.com/user-attachments/assets/7b12ef14-8f3c-4ce6-8280-1fb36ffaee33" />
 
-<br>
+---
 
 *Figure 5. Hard Mode – Matching Pair*
 
 <img width="800" alt="Figure 5" src="https://github.com/user-attachments/assets/11396359-5f2f-4922-8d05-a4772283cb18" />
 
-<br>
+---
 
 *Figure 6. Easy Mode – Victory Screen*
 
 <img width="800" alt="Figure 6" src="https://github.com/user-attachments/assets/4302f80d-2e8c-4079-bcc5-08b36c10fa17" />
 
-<br>
+---
 
 *Figure 7. Hard Mode – Victory Screen*
 
 <img width="800" alt="Figure 7" src="https://github.com/user-attachments/assets/38b3acc0-d86f-4509-853d-7acfd0ba4445" />
 
-<br>
+---
 
 ## V. Project Management
 
